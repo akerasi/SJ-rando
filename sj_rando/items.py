@@ -140,7 +140,7 @@ VANILLA_PLANET_ITEMS: Dict[str, List[ItemValue]] = {
           life],
 
     "4": [gwarp,       fuel,       crystal2,   fuel,       fuel,
-          crystal,     points2,    radio,      points,     points,
+          crystal,     points2,    radio,      points,     radio,
           fueltank,    fueltank,   points2,    fueltank,   warp,
           warp,        warp,       life,       life,       life],
 

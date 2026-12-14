@@ -14,7 +14,8 @@ from typing import Dict, Tuple
 # Fill these in from your reference dump; generation refuses unknown ROMs
 # unless validation is explicitly skipped.
 KNOWN_ROM_HASHES: Dict[str, str] = {
-    # "Solar Jetman (USA)": "00000000000000000000000000000000",
+    # No-Intro USA release (iNES 1.0, 262160 bytes)
+    "Solar Jetman - Hunt for the Golden Warpship (USA)": "cb0b2214d0b86eb73546993993b898c2",
 }
 
 # Smallest ROM image that contains every offset this randomizer writes to.
