@@ -38,6 +38,12 @@ class Settings:
     def __post_init__(self) -> None:
         if self.mode not in MODES:
             raise ValueError(f"unknown mode {self.mode!r}, expected one of {MODES}")
+        if self.progression_logic and not self.items_logic:
+            raise ValueError(
+                "progression_logic requires items_logic: the planet-2 surface "
+                "guarantees are what keep the star chart and booster reachable, "
+                "so anchoring them without those guarantees would be meaningless"
+            )
 
     @property
     def flags(self) -> str:
