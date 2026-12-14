@@ -28,6 +28,10 @@ class Settings:
 
     # Item randomizer sub-option: physics/logic sanity checks.
     items_logic: bool = True
+    # Item randomizer sub-option (needs items_logic): keep the route-critical
+    # items on the beaten path - the shield on planet 1, the star chart and
+    # booster on planet 2's surface (never in its optional middle section).
+    progression_logic: bool = False
     # Applied to every ROM: opens up speed clamps, tone down last-level rocks.
     apply_base_patches: bool = True
 
@@ -46,6 +50,7 @@ class Settings:
             "f": self.fuel,
             "w": self.weapons,
             "g": self.gravity,
+            "L": self.progression_logic,
         }
         return "".join(letter for letter, on in letters.items() if on) or "n"
 

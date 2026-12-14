@@ -108,9 +108,12 @@ which is how the Archipelago world for Solar Jetman drives it.
 -> Gravity randomizer: signed gravity [-16..+2] (vanilla -8)
 
 -> Item randomizer: shuffles each planet's items among its own slots.
-   Completion guarantees: the planet 2 timed warp is disabled, the planet-2
-   special warp never lands in the middle section, and at least one plain
-   warp piece does.
+   Guarantees (all modes): the planet 2 timed warp is disabled, and planet
+   2's hidden middle section is strictly optional - the golden warpship
+   piece, the special warp itself and every fuel pickup stay on the planet's
+   surface, so the planet can always be cleared without going in.
+   --progression-logic additionally anchors the route-critical items: the
+   shield on planet 1, and the star chart and booster on planet 2's surface.
    NOTE: there is no in-planet physics logic yet; "logic" means the
    guarantees above. Archipelago-style full logic lives in the AP world.
 ```

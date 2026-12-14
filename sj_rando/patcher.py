@@ -106,7 +106,8 @@ def randomize(rom_bytes: bytes, seed: int, settings: Settings,
 
     placement = None
     if settings.items:
-        placement = shuffle_items(rom, rng, logic=settings.items_logic)
+        placement = shuffle_items(rom, rng, logic=settings.items_logic,
+                                  progression_logic=settings.progression_logic)
         patcher.apply_item_placement(placement)
 
     patcher.apply_option_randomizers(settings)

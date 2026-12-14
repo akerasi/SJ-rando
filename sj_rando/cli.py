@@ -35,6 +35,9 @@ def build_parser() -> argparse.ArgumentParser:
                         help="shuffle planet items (completion guarantees on)")
     randos.add_argument("--no-items-logic", action="store_false", dest="items_logic",
                         default=True, help="skip the planet-2 item guarantees")
+    randos.add_argument("--progression-logic", action="store_true", dest="progression_logic",
+                        help="with -i: keep the shield on planet 1 and the star chart and "
+                             "booster on planet 2's surface (middle section stays optional)")
     randos.add_argument("-f", "--fuel", action="store_true", dest="fuel",
                         help="randomize fuel economy")
     randos.add_argument("-w", "--weapons", action="store_true", dest="weapons",
