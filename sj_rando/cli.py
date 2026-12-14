@@ -60,15 +60,25 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: typing.Optional[typing.List[str]] = None) -> int:
-    args = build_parser().parse_args(argv)
+def settings_from_args(args: argparse.Namespace) -> Settings:
+    """Build the randomizer Settings from parsed CLI arguments.
 
-    settings = Settings(
+    Kept separate from ``main`` so the flag wiring is unit-testable (the
+    progression-logic flag was once parsed but never passed through here).
+    """
+    return Settings(
         mode=args.mode,
         astro=args.astro, rocket=args.rocket, palette=args.palette,
         items=args.items, items_logic=args.items_logic,
+        progression_logic=args.progression_logic,
         fuel=args.fuel, weapons=args.weapons, gravity=args.gravity,
     )
+
+
+def main(argv: typing.Optional[typing.List[str]] = None) -> int:
+    args = build_parser().parse_args(argv)
+
+    settings = settings_from_args(args)
     seed = args.seed if args.seed is not None else secrets.randbits(32)
 
     if not os.path.exists(args.rompath):
